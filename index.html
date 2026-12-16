@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Яндекс Ровер «Яндекс Лавка» A-116 — 3D-помощник сборки и выкройки A4</title>
+  <meta name="description" content="Интерактивная 3D-схема сборки бумажной и картонной модели (5 мм + rabbet cut) Яндекс Ровера A-116 с готовыми PDF-выкройками A4." />
+  <script>
+    (function() {
+      try {
+        var saved = localStorage.getItem("rover_theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --background: #F1F5F9;
+      --content: #E2E8F0;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --primary: #0C9CE6;
+      --primary-foreground: #FFFFFF;
+      --accent-amber: #D97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.14);
+      --accent-amber-bd: rgba(217, 119, 6, 0.35);
+      --accent-sky: #0284C7;
+      --accent-sky-bg: rgba(2, 132, 199, 0.14);
+      --accent-sky-bd: rgba(2, 132, 199, 0.35);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0B1120;
+        --content: #111827;
+        --card: #162033;
+        --border: #2B3952;
+        --foreground: #F8FAFC;
+        --muted-foreground: #94A3B8;
+        --primary: #0C9CE6;
+        --primary-foreground: #FFFFFF;
+        --accent-amber: #F59E0B;
+        --accent-amber-bg: rgba(245, 158, 11, 0.15);
+        --accent-amber-bd: rgba(245, 158, 11, 0.35);
+        --accent-sky: #38BDF8;
+        --accent-sky-bg: rgba(56, 189, 248, 0.15);
+        --accent-sky-bd: rgba(56, 189, 248, 0.35);
+        --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    :root[data-theme="light"] {
+      --background: #F1F5F9;
+      --content: #E2E8F0;
+      --card: #FFFFFF;
+      --border: #CBD5E1;
+      --foreground: #0F172A;
+      --muted-foreground: #475569;
+      --primary: #0C9CE6;
+      --primary-foreground: #FFFFFF;
+      --accent-amber: #D97706;
+      --accent-amber-bg: rgba(217, 119, 6, 0.14);
+      --accent-amber-bd: rgba(217, 119, 6, 0.35);
+      --accent-sky: #0284C7;
+      --accent-sky-bg: rgba(2, 132, 199, 0.14);
+      --accent-sky-bd: rgba(2, 132, 199, 0.35);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.07);
+    }
+
+    :root[data-theme="dark"] {
+      --background: #0B1120;
+      --content: #111827;
+      --card: #162033;
+      --border: #2B3952;
+      --foreground: #F8FAFC;
+      --muted-foreground: #94A3B8;
+      --primary: #0C9CE6;
+      --primary-foreground: #FFFFFF;
+      --accent-amber: #F59E0B;
+      --accent-amber-bg: rgba(245, 158, 11, 0.15);
+      --accent-amber-bd: rgba(245, 158, 11, 0.35);
+      --accent-sky: #38BDF8;
+      --accent-sky-bg: rgba(56, 189, 248, 0.15);
+      --accent-sky-bd: rgba(56, 189, 248, 0.35);
+      --shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    /* Header */
+    .header-panel {
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-info {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      white-space: nowrap;
+    }
+
+    .title-row h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .cam-btn, .theme-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      font-size: 12px;
+      font-weight: 500;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .cam-btn:hover, .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .theme-btn {
+      font-weight: 600;
+      border-color: var(--primary);
+    }
+
+    /* Stepper */
+    .stepper-panel {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--content);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .step-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .step-btn.is-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: transparent;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      color: var(--muted-foreground);
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      line-height: 1.5;
+    }
+
+    /* Main Split */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+      min-width: 0;
+    }
+
+    .viewport-panel {
+      overflow: hidden;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 320px;
+      background: var(--content);
+      overflow: hidden;
+    }
+
+    #scene {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #scene:active {
+      cursor: grabbing;
+    }
+
+    .hover-badge-wrap {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      pointer-events: none;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .hover-badge {
+      display: inline-block;
+      max-width: 100%;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .zoom-controls {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .zoom-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .slider-label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-title {
+      font-weight: 600;
+    }
+
+    .slider-val {
+      color: var(--muted-foreground);
+      flex-shrink: 0;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 0;
+      accent-color: var(--primary);
+    }
+
+    .toggles-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .chk-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chk-label input[type="checkbox"] {
+      accent-color: var(--primary);
+      margin: 0;
+    }
+
+    .chk-rabbet input[type="checkbox"] {
+      accent-color: var(--accent-amber);
+    }
+
+    .chk-rabbet span {
+      color: var(--accent-amber);
+      font-weight: 600;
+    }
+
+    /* Inspector Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .inspector-card {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inspector-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    #partName {
+      margin: 6px 0 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .clear-btn {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      flex-shrink: 0;
+    }
+
+    .clear-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .info-box {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+
+    .info-label {
+      color: var(--muted-foreground);
+    }
+
+    .info-strong {
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .info-title {
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .info-text {
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    /* Parts Catalog */
+    .catalog-card {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .catalog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .catalog-head h3 {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-foreground);
+    }
+
+    #partCount {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .parts-list {
+      max-height: 288px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-right: 2px;
+      font-size: 12px;
+    }
+
+    .part-row {
+      width: 100%;
+      text-align: left;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .part-row:hover {
+      border-color: var(--primary);
+    }
+
+    .part-row.is-active {
+      border-color: var(--primary);
+      background: var(--accent-sky-bg);
+    }
+
+    .part-row-title {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .badge-kind {
+      flex-shrink: 0;
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid transparent;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-cardboard {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-color: var(--accent-amber-bd);
+    }
+
+    .badge-paper {
+      background: var(--accent-sky-bg);
+      color: var(--accent-sky);
+      border-color: var(--accent-sky-bd);
+    }
+
+    /* Downloads Section */
+    .downloads-panel {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .downloads-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .downloads-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .print-note {
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .dl-card {
+      background: var(--content);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .dl-card.recommended {
+      border-color: var(--primary);
+    }
+
+    .dl-top {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dl-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .dl-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+
+    .dl-tag.rec {
+      background: var(--primary);
+      color: var(--primary-foreground);
+    }
+
+    .dl-tag.spec {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted-foreground);
+    }
+
+    .dl-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .dl-desc {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted-foreground);
+      line-height: 1.45;
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: 1px solid transparent;
+      transition: opacity 0.15s ease;
+    }
+
+    .dl-btn.secondary {
+      background: var(--card);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+
+    .dl-btn:hover {
+      opacity: 0.9;
+      border-color: var(--primary);
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 16px;
+      }
+      .canvas-wrap {
+        height: 480px;
+      }
+      .controls-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .toggles-row {
+        grid-column: 1 / -1;
+      }
+      .downloads-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 1fr) 370px;
+      }
+      .canvas-wrap {
+        height: 520px;
+      }
+      .downloads-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Header -->
+    <header class="panel header-panel">
+      <div class="header-info">
+        <div class="title-row">
+          <span class="brand-pill">Яндекс Лавка • A-116</span>
+          <h1>3D-схема сборки (картон 5 мм + rabbet cut)</h1>
+        </div>
+        <p class="subtitle">
+          Вращайте мышью/пальцем, колёсиком приближайте, нажмите на любую деталь в 3D или в списке, чтобы увидеть размеры, пазы и место склейки.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button data-cam="front" class="cam-btn">3/4 Спереди</button>
+        <button data-cam="rear" class="cam-btn">3/4 Сзади</button>
+        <button data-cam="side" class="cam-btn">Сбоку (крышка)</button>
+        <button data-cam="bottom" class="cam-btn">Снизу (шасси)</button>
+        <button data-cam="top" class="cam-btn">Сверху</button>
+        <button id="themeToggle" type="button" class="theme-btn" title="Переключить светлую или тёмную тему">Тема: Тёмная</button>
+      </div>
+    </header>
+
+    <!-- Stepper Bar -->
+    <section class="panel stepper-panel" aria-label="Этапы сборки">
+      <div class="step-buttons">
+        <button data-step="1" class="step-btn">Шаг 1: Раскрой и rabbet</button>
+        <button data-step="2" class="step-btn">Шаг 2: Короб корпуса</button>
+        <button data-step="3" class="step-btn">Шаг 3: Обклейка скинами</button>
+        <button data-step="4" class="step-btn">Шаг 4: Крышка и петля</button>
+        <button data-step="5" class="step-btn">Шаг 5: Шасси и колёса</button>
+        <button data-step="6" class="step-btn">Шаг 6: Лидар и флаг</button>
+        <button data-step="7" class="step-btn">Всё вместе</button>
+      </div>
+      <div id="stepDesc" class="step-desc"></div>
+    </section>
+
+    <!-- Main Split: 3D Viewport + Inspector -->
+    <main class="main-grid">
+
+      <!-- Left: Canvas + Sliders -->
+      <section class="panel viewport-panel" aria-label="Интерактивная 3D-модель">
+        <div class="canvas-wrap">
+          <canvas id="scene"></canvas>
+          <div class="hover-badge-wrap">
+            <span id="hoverBadge" class="hover-badge hidden"></span>
+          </div>
+          <div class="zoom-controls">
+            <button id="zoomOut" type="button" title="Отдалить" class="zoom-btn">−</button>
+            <button id="zoomIn" type="button" title="Приблизить" class="zoom-btn">+</button>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <label class="slider-label">
+            <div class="slider-head">
+              <span class="slider-title">Взрыв-схема (разнести детали)</span>
+              <span id="explodeVal" class="slider-val mono">0%</span>
+            </div>
+            <input id="explodeSlider" type="range" min="0" max="100" value="0" />
+          </label>
+          <label class="slider-label">
+            <div class="slider-head">
+              <span class="slider-title">Открыть крышку отсека (CB8+CB9)</span>
+              <span id="lidVal" class="slider-val mono">25°</span>
+            </div>
+            <input id="lidSlider" type="range" min="0" max="105" value="25" />
+          </label>
+          <div class="toggles-row">
+            <label class="chk-label">
+              <input id="togCardboard" type="checkbox" checked />
+              <span>Картон 5 мм</span>
+            </label>
+            <label class="chk-label">
+              <input id="togSkins" type="checkbox" checked />
+              <span>Бумажная обклейка</span>
+            </label>
+            <label class="chk-label chk-rabbet">
+              <input id="togRabbet" type="checkbox" checked />
+              <span>Пазы rabbet cut</span>
+            </label>
+            <label class="chk-label">
+              <input id="togXray" type="checkbox" />
+              <span>Рентген (полупрозрачность)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Inspector + Parts Catalog -->
+      <aside class="sidebar" aria-label="Инспектор детали">
+        <div class="panel inspector-card">
+          <div class="inspector-head">
+            <div>
+              <div id="partBadge" class="part-badge">Выберите деталь</div>
+              <h2 id="partName">Нажмите на деталь на модели или в списке</h2>
+            </div>
+            <button id="clearSel" type="button" class="clear-btn hidden">Сброс</button>
+          </div>
+          <div id="partMeta" class="meta-grid">
+            <div class="info-box">
+              <div class="info-label">Размеры (мм)</div>
+              <div id="partDim" class="info-strong">—</div>
+            </div>
+            <div class="info-box">
+              <div class="info-label">Материал / Лист</div>
+              <div id="partMat" class="info-strong">—</div>
+            </div>
+          </div>
+          <div class="info-box">
+            <div class="info-title">Выборка rabbet 5 мм:</div>
+            <div id="partRabbet" class="info-text">Оранжевым на модели подсвечены кромки, где нужно снять внутренний слой + гофру на 5 мм.</div>
+          </div>
+          <div class="info-box">
+            <div class="info-title">Куда и как крепится:</div>
+            <div id="partMount" class="info-text">Используйте ползунок «Взрыв-схема», чтобы увидеть, как каждая панель заходит в rabbet-паз, а крышка открывается на двойной верхней петле C6.</div>
+          </div>
+        </div>
+
+        <div class="panel catalog-card">
+          <div class="catalog-head">
+            <h3>Справочник деталей</h3>
+            <span id="partCount"></span>
+          </div>
+          <div id="partsList" class="parts-list"></div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- PDF Downloads -->
+    <section class="panel downloads-panel" aria-label="Скачать PDF-выкройки">
+      <div class="downloads-head">
+        <h2>Скачать PDF-выкройки (A4, масштаб 1:1)</h2>
+        <span class="print-note">Печатайте в масштабе <strong>100% / Фактический размер</strong>, без «По размеру страницы» • Длина модели ~25 см</span>
+      </div>
+      <div class="downloads-grid">
+        <article class="dl-card recommended">
+          <div class="dl-top">
+            <div class="dl-badges">
+              <span class="dl-tag rec">Рекомендуется</span>
+              <span class="dl-tag spec">11 стр. A4 • 459 КБ</span>
+            </div>
+            <h3 class="dl-title">Картон 5 мм + обклейка — Полный комплект</h3>
+            <p class="dl-desc">Обложка, инструкция по выборке rabbet 5 мм, схема петли C6 и все выкройки под открывающийся отсек.</p>
+          </div>
+          <a class="dl-btn" href="downloads/yandex_rover_lavka_A116_cardboard_5mm_full_A4.pdf" download>Скачать PDF (Полный, 5 мм)</a>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <div class="dl-badges">
+              <span class="dl-tag spec">Картон 5 мм</span>
+              <span class="dl-tag spec">8 стр. A4 • 366 КБ</span>
+            </div>
+            <h3 class="dl-title">Картон 5 мм — Только выкройки</h3>
+            <p class="dl-desc">Только рабочие листы (лекала картона и цветные скины 120–160 г/м²) без титульных страниц для экономии печати.</p>
+          </div>
+          <a class="dl-btn secondary" href="downloads/yandex_rover_lavka_A116_cardboard_5mm_templates_only_A4.pdf" download>Скачать PDF (Только выкройки)</a>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <div class="dl-badges">
+              <span class="dl-tag spec">Бумага 300 г/м²</span>
+              <span class="dl-tag spec">12 стр. A4 • 440 КБ</span>
+            </div>
+            <h3 class="dl-title">Бумажная версия — Полный комплект</h3>
+            <p class="dl-desc">Классический вариант без картона: печать прямо на плотной фотобумаге или ватмане с клапанами склейки.</p>
+          </div>
+          <a class="dl-btn secondary" href="downloads/yandex_rover_lavka_A116_full_A4.pdf" download>Скачать PDF (Бумага, полный)</a>
+        </article>
+
+        <article class="dl-card">
+          <div class="dl-top">
+            <div class="dl-badges">
+              <span class="dl-tag spec">Бумага 300 г/м²</span>
+              <span class="dl-tag spec">10 стр. A4 • 379 КБ</span>
+            </div>
+            <h3 class="dl-title">Бумажная версия — Только выкройки</h3>
+            <p class="dl-desc">Только листы с развёртками бумажной модели (без обложки и общей схемы сборки).</p>
+          </div>
+          <a class="dl-btn secondary" href="downloads/yandex_rover_lavka_A116_templates_only_A4.pdf" download>Скачать PDF (Бумага, листы)</a>
+        </article>
+      </div>
+    </section>
+
+  </div>
+
+<script>
+(() => {
+  // -------------------------------------------------------------------------
+  // Coordinate system in exact mm (origin = bottom-front-center of main body)
+  // X: 0 (front) -> 250 (rear)
+  // Y: -80 (right side of rover!) -> +80 (left side of rover!)
+  //    Wait: looking from front (X=0 toward +X), left is +Y or -Y?
+  //    Right-handed: X forward-to-rear (+X = back), Z up (+Z = up).
+  //    X cross Y = Z => if X=back, Z=up, then Y = Z cross X = RIGHT-HAND? Let's verify:
+  //    Facing FRONT (-X direction): your left hand points toward -Y, right hand toward +Y?
+  //    Standard screen projection: camera azimuth theta=0 looks from -X? Let's define:
+  //    X: 0 (front face) .. 250 (rear face)
+  //    Y: -80 (rover RIGHT side, where flag sits!) .. +80 (rover LEFT side)
+  //    Z: 0 (bottom of body) .. 112 (top of head roof)
+  // -------------------------------------------------------------------------
+
+  const PARTS_META = {
+    CB1: {
+      code: "CB1", name: "Перед головы (силовая панель)", dim: "160 × 112 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 1, kind: "cardboard",
+      rabbet: "Выборка 5 мм со ВСЕХ 4 сторон (верх, низ, лево, право) с внутренней стороны.",
+      mount: "В её боковые пазы входят CB3 и CB4, в верхний — крыша CB6, в нижний — дно CB5.",
+      exp: [-42, 0, 0]
+    },
+    CB2: {
+      code: "CB2", name: "Задний борт отсека", dim: "160 × 107 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 1, kind: "cardboard",
+      rabbet: "Выборка 5 мм с 3 сторон (низ, лево, право). Верхний торец без выборки (открытый).",
+      mount: "Высота 107 мм (на 5 мм ниже головы!), чтобы сверху вровень ложилась крышка CB8.",
+      exp: [42, 0, 0]
+    },
+    CB3: {
+      code: "CB3", name: "Левая ступенчатая боковина", dim: "249 × 112 / 107 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 1, kind: "cardboard",
+      rabbet: "Выборка 5 мм по всей нижней кромке (249 мм) и по верху головы (99.5 мм).",
+      mount: "Передние 99.5 мм высотой 112 мм (голова), задние 149.5 мм высотой 107 мм (отсек). Заходит в пазы CB1 и CB2.",
+      exp: [0, 44, 0]
+    },
+    CB4: {
+      code: "CB4", name: "Правая ступенчатая боковина", dim: "249 × 112 / 107 мм",
+      mat: "Картон 5 мм (1 шт., зерк. CB3)", step: 1, kind: "cardboard",
+      rabbet: "Выборка 5 мм по низу (249 мм) и по верху головы (99.5 мм).",
+      mount: "Симметрична CB3. Сторона, рядом с которой на крыше CB6 ставится флаг.",
+      exp: [0, -44, 0]
+    },
+    CB5: {
+      code: "CB5", name: "Единое дно корпуса", dim: "249 × 159 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 2, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Вклеивается в нижние rabbet-пазы CB1, CB2, CB3, CB4, связывая голову и отсек в жёсткий короб.",
+      exp: [0, 0, -40]
+    },
+    CB6: {
+      code: "CB6", name: "Крыша головы", dim: "99.5 × 159 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 2, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Вклеивается в верхние rabbet-пазы CB1, CB3, CB4. Проделать отверстие Ø2.5 мм (19 мм справа, 18.5 мм от задней кромки).",
+      exp: [0, 0, 40]
+    },
+    CB7: {
+      code: "CB7", name: "Внутренняя перегородка", dim: "150 × 102 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 2, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Ставится вертикально на дно CB5 между головой и отсеком (задняя грань на 100 мм от переда).",
+      exp: [0, 0, 22]
+    },
+    CB10: {
+      code: "CB10", name: "Фиксатор флага (3 слоя)", dim: "24 × 24 × 15 мм",
+      mat: "Картон 5 мм (3 шт. склеить)", step: 2, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Склеить 3 квадрата, просверлить Ø2.5 мм по шаблону (Лист 6) и приклеить ИЗНУТРИ под отверстие в CB6.",
+      exp: [0, -10, 14]
+    },
+    CB8: {
+      code: "CB8", name: "Крышка отсека (основа)", dim: "160 × 148.5 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 4, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Ложится сверху на отсек (зазор 1.5 мм от CB6 под петлю). Обклеивается скином C5 со всех 4 торцов.",
+      exp: [0, 0, 56], isLid: true
+    },
+    CB9: {
+      code: "CB9", name: "Вкладыш-упор крышки", dim: "147 × 135 × 5 мм",
+      mat: "Картон 5 мм (1 шт.)", step: 4, kind: "cardboard",
+      rabbet: "Без выборки.",
+      mount: "Клеится СНИЗУ к CB8 с отступом ровно 8 мм от передней кромки (петли) и по 6.5 мм с боков. Фиксирует крышку внутри отсека.",
+      exp: [0, 0, 38], isLid: true
+    },
+    CB11_12: {
+      code: "CB11–12", name: "Боковые стенки шасси (лев./прав.)", dim: "210 × 28 × 5 мм (×2)",
+      mat: "Картон 5 мм (шаблоны Лист 6)", step: 5, kind: "cardboard",
+      rabbet: "Выборка 5 мм с 3 сторон: перед, зад, низ.",
+      mount: "Просверлить по 3 отверстия Ø6.0 мм (на 25, 105, 185 мм и 11 мм от низа), укрепить отверстия клеем ПВА.",
+      exp: [0, 0, -56]
+    },
+    CB13_14: {
+      code: "CB13–14", name: "Торцы и дно шасси", dim: "113×28 (×2) и 209×113",
+      mat: "Картон 5 мм", step: 5, kind: "cardboard",
+      rabbet: "У CB13 выборка 5 мм ТОЛЬКО по низу; у CB14 выборки нет.",
+      mount: "Собираются в жёсткий короб с CB11–CB12 и клеятся по центру под дном CB5 (отступ 20 мм от переда).",
+      exp: [0, 0, -68]
+    },
+    H1: {
+      code: "H1", name: "Скин верха и переда головы", dim: "160 × 212 (+3 мм вылет)",
+      mat: "Бумага • Лист 1", step: 3, kind: "skin",
+      rabbet: "—",
+      mount: "Клеится на перед CB1 и крышу CB6. Сгиб 90° по переднему ребру. Вылет 3 мм подрезать после высыхания.",
+      exp: [-48, 0, 44]
+    },
+    H3_H4: {
+      code: "H3, H4", name: "Скины боковин головы", dim: "100 × 112 (+3 мм вылет)",
+      mat: "Бумага • Лист 2", step: 3, kind: "skin",
+      rabbet: "—",
+      mount: "H3 — на левую сторону CB3 (вент. решётка внизу сзади), H4 — на правую CB4.",
+      exp: [0, 56, 0]
+    },
+    C1_C2: {
+      code: "C1, C2", name: "Скины белых бортов отсека", dim: "150 × 107 + подгибка 15 мм",
+      mat: "Бумага • Лист 3", step: 3, kind: "skin",
+      rabbet: "—",
+      mount: "C1 — левый борт, C2 — правый. Верхняя подгибка 5+10 мм оборачивается через торец картона внутрь отсека.",
+      exp: [0, 56, 0]
+    },
+    C4: {
+      code: "C4", name: "Скин заднего борта (A-116)", dim: "160 × 107 + подгибка 15 мм",
+      mat: "Бумага • Лист 5", step: 3, kind: "skin",
+      rabbet: "—",
+      mount: "Клеится на CB2. Верхняя подгибка 5+10 мм заворачивается через верхний торец внутрь отсека.",
+      exp: [56, 0, 0]
+    },
+    C5: {
+      code: "C5", name: "Скин крышки + подгибки", dim: "160 × 148.5 + подгибки 13 мм",
+      mat: "Бумага • Лист 4", step: 4, kind: "skin",
+      rabbet: "—",
+      mount: "Наклеивается на верх CB8, все 4 подгибки 5+8 мм заворачиваются на нижнюю сторону (под вкладыш CB9).",
+      exp: [0, 0, 68], isLid: true
+    },
+    C6: {
+      code: "C6_IN / C6_OUT", name: "Двойная верхняя гибкая петля", dim: "154×22 и 156×24 мм",
+      mat: "Бумага • Лист 4", step: 4, kind: "skin",
+      rabbet: "—",
+      mount: "Обе полосы клеятся СВЕРХУ стыка CB6↔CB8 поверх зазора 1.5 мм: сначала силовая C6_IN, затем цветная C6_OUT.",
+      exp: [0, 0, 74]
+    },
+    U1_SKIN: {
+      code: "U1_L/R/F/B", name: "Чёрная обклейка рамы шасси", dim: "210×28 (×2) и 114×28 (×2)",
+      mat: "Бумага • Лист 6", step: 5, kind: "skin",
+      rabbet: "—",
+      mount: "Работает и как шаблон для сверления отверстий Ø6 мм на CB11/12, и как чистовая чёрная обклейка шасси.",
+      exp: [0, 0, -64]
+    },
+    AXLES: {
+      code: "Оси + B1–24", name: "3 палочки Ø5 мм и 24 шайбы", dim: "Длина ~185 мм, Ø5 мм",
+      mat: "Палочки для суши + Лист 6", step: 5, kind: "skin",
+      rabbet: "—",
+      mount: "Оси проходят через шасси (отверстия Ø6 мм). На оси с каждой стороны: 2 шайбы-проставки → колесо → внешняя шайба-стопор.",
+      exp: [0, 0, -64]
+    },
+    WHEELS: {
+      code: "W1–W6 + CB16", name: "6 колёс (12-гранники на картоне)", dim: "Ø 62 × 24 мм",
+      mat: "Картон CB16 + Листы 5, 7, 8", step: 5, kind: "skin",
+      rabbet: "—",
+      mount: "2 картонных диска Ø62 на втулку 14 мм (Лист 5), обернуть бумажным протектором, затем заклеить колпаками Лист 7–8.",
+      exp: [0, 82, -64]
+    },
+    T3: {
+      code: "T3", name: "Поперечный блок камер", dim: "108 × 22 × 20 мм",
+      mat: "Плотная бумага • Лист 5", step: 6, kind: "skin",
+      rabbet: "—",
+      mount: "Чисто бумажная деталь. Склеивается в короб и приклеивается на размеченную зону сверху головы H1.",
+      exp: [0, 0, 62]
+    },
+    T1_T2: {
+      code: "T1 + T2", name: "Восьмигранный лидар и крышка", dim: "Ø 34 × 40 мм",
+      mat: "Плотная бумага • Лист 2", step: 6, kind: "skin",
+      rabbet: "—",
+      mount: "Чисто бумажная деталь (серебристая полоса вверх!). Закрывается крышкой T2 и клеится сверху по центру T3.",
+      exp: [0, 0, 92]
+    },
+    FLAG: {
+      code: "F1–F3", name: "Красный флажок на шпажке Ø2 мм", dim: "Шпажка ~140 мм, флаг 44×27",
+      mat: "Шпажка 2мм + Лист 1", step: 6, kind: "skin",
+      rabbet: "—",
+      mount: "Шпажка обматывается чёрной полосой F2, сверху вклеивается двойной флаг F1, снизу вставляется в H1 до упора в CB10.",
+      exp: [0, -24, 96]
+    }
+  };
+
+  const STEPS_INFO = {
+    1: "Шаг 1. Вырежьте картонные панели 5 мм и сделайте rabbet-выборку (5 мм внутреннего слоя + гофры) на подсвеченных оранжевым кромках CB1, CB2, CB3, CB4, CB11–13.",
+    2: "Шаг 2. Соберите силовой короб: вклейте единое дно CB5, перегородку CB7, крышу головы CB6 и стопку фиксатора флага CB10 (3×24×24 мм) снизу под отверстием Ø2.5 мм.",
+    3: "Шаг 3. Обклейте картон бумажными скинами (H1, H3, H4 с вылетом +3 мм; белые C1, C2, C4 с подгибкой 5+10 мм через верхний торец внутрь отсека).",
+    4: "Шаг 4. Обклейте крышку CB8 скином C5, приклейте снизу вкладыш CB9 (отступ 8 мм от петли!), уложите с зазором 1.5 мм и приклейте СВЕРХУ двойную петлю C6_IN + C6_OUT.",
+    5: "Шаг 5. Склейте шасси CB11–14, просверлите Ø6 мм (укрепите ПВА), соберите 6 колёс на втулках 14 мм и наденьте на 3 палочки Ø5 мм (~185 мм) с шайбами B1–B24.",
+    6: "Шаг 6. Склейте чисто бумажные блок камер T3 и лидар T1+T2, установите на голову H1. Оберните шпажку Ø2 мм лентой F2, наклейте флаг F1 и вставьте в CB6/CB10.",
+    7: "Полная собранная модель. Двигайте ползунки «Взрыв-схема» и «Открыть крышку», чтобы проверить стыковку всех узлов."
+  };
+
+  // -------------------------------------------------------------------------
+  // Minimal 3D Mesh Builder (Boxes, Stepped Prisms, Cylinders, Rabbet Strips)
+  // -------------------------------------------------------------------------
+  function boxFaces(x0, y0, z0, x1, y1, z1, col, partId, opts = {}) {
+    const shade = opts.shade ?? 1.0;
+    const stroke = opts.stroke ?? null;
+    const faces = [
+      { pts: [[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]], n:[ 1, 0, 0] }, // +X rear
+      { pts: [[x0,y1,z0],[x0,y0,z0],[x0,y0,z1],[x0,y1,z1]], n:[-1, 0, 0] }, // -X front
+      { pts: [[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]], n:[ 0, 1, 0] }, // +Y left
+      { pts: [[x1,y0,z0],[x0,y0,z0],[x0,y0,z1],[x1,y0,z1]], n:[ 0,-1, 0] }, // -Y right
+      { pts: [[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]], n:[ 0, 0, 1] }, // +Z top
+      { pts: [[x0,y1,z0],[x1,y1,z0],[x1,y0,z0],[x0,y0,z0]], n:[ 0, 0,-1] }, // -Z bottom
+    ];
+    return faces.map(f => ({ ...f, col, partId, shade, stroke, kind: opts.kind || "solid" }));
+  }
+
+  function singleFace(pts, n, col, partId, bias = 0, kind = "solid") {
+    return [{ pts, n, col, partId, bias, kind }];
+  }
+  function steppedWallFaces(y0, y1, col, partId) {
+    const xA = 0.5, xM = 100.0, xB = 249.5;
+    const z0 = 0, zL = 107, zH = 112;
+    const polyOut = [[xA,z0],[xB,z0],[xB,zL],[xM,zL],[xM,zH],[xA,zH]];
+    const faces = [];
+    // +Y and -Y caps
+    faces.push({ pts: polyOut.map(([x,z]) => [x, y1, z]), n:[0, 1, 0], col, partId });
+    faces.push({ pts: [...polyOut].reverse().map(([x,z]) => [x, y0, z]), n:[0, -1, 0], col, partId });
+    // Side walls around polygon
+    for (let i = 0; i < polyOut.length; i++) {
+      const [ax, az] = polyOut[i];
+      const [bx, bz] = polyOut[(i + 1) % polyOut.length];
+      const dx = bx - ax, dz = bz - az;
+      const len = Math.hypot(dx, dz) || 1;
+      faces.push({
+        pts: [[ax,y0,az],[bx,y0,bz],[bx,y1,bz],[ax,y1,az]],
+        n: [dz / len, 0, -dx / len],
+        col, partId
+      });
+    }
+    return faces;
+  }
+
+  function cylY(cx, y0, y1, r, nSides, col, partId, rotDeg = 0) {
+    const faces = [];
+    const ring0 = [], ring1 = [];
+    for (let i = 0; i < nSides; i++) {
+      const a = (rotDeg + i * 360 / nSides) * Math.PI / 180;
+      const x = cx + r * Math.cos(a);
+      const z = r * Math.sin(a);
+      ring0.push([x, y0, z]);
+      ring1.push([x, y1, z]);
+    }
+    faces.push({ pts: [...ring0].reverse(), n:[0,-1,0], col, partId });
+    faces.push({ pts: ring1, n:[0,1,0], col, partId });
+    for (let i = 0; i < nSides; i++) {
+      const j = (i + 1) % nSides;
+      const a = (rotDeg + (i + 0.5) * 360 / nSides) * Math.PI / 180;
+      faces.push({
+        pts: [ring0[i], ring0[j], ring1[j], ring1[i]],
+        n: [Math.cos(a), 0, Math.sin(a)],
+        col, partId
+      });
+    }
+    return faces;
+  }
+
+  function cylZ(cx, cy, z0, z1, r, nSides, col, partId, rotDeg = 22.5) {
+    const faces = [];
+    const ring0 = [], ring1 = [];
+    for (let i = 0; i < nSides; i++) {
+      const a = (rotDeg + i * 360 / nSides) * Math.PI / 180;
+      ring0.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z0]);
+      ring1.push([cx + r * Math.cos(a), cy + r * Math.sin(a), z1]);
+    }
+    faces.push({ pts: [...ring0].reverse(), n:[0,0,-1], col, partId });
+    faces.push({ pts: ring1, n:[0,0,1], col, partId });
+    for (let i = 0; i < nSides; i++) {
+      const j = (i + 1) % nSides;
+      const a = (rotDeg + (i + 0.5) * 360 / nSides) * Math.PI / 180;
+      faces.push({
+        pts: [ring0[i], ring0[j], ring1[j], ring1[i]],
+        n: [Math.cos(a), Math.sin(a), 0],
+        col, partId
+      });
+    }
+    return faces;
+  }
+
+  // Build static scene meshes once
+  function buildSceneFaces() {
+    const F = [];
+    const CB_COL = "#D8C2A4";
+    const CB_DARK = "#C5AB88";
+    const RAB = "#F59E0B";
+    const HEAD = "#20242A";
+    const DARK = "#14161A";
+    const WHITE = "#F7F9FC";
+    const BLUE = "#0C9CE6";
+    const RED = "#E61923";
+    const SILVER = "#D8DCE2";
+    const WOOD = "#D9A86C";
+
+    // --- CARDBOARD 5mm PANELS ---
+    // CB1 Head Front (x: 0..5, y: -80..80, z: 0..112)
+    F.push(...boxFaces(0, -80, 0, 5, 80, 112, CB_COL, "CB1"));
+    // Rabbet channels on CB1 inner face (x=0.5..5)
+    F.push(...boxFaces(0.8, -80, 0, 5.2, 80, 5, RAB, "CB1", { kind: "rabbet" }));
+    F.push(...boxFaces(0.8, -80, 107, 5.2, 80, 112, RAB, "CB1", { kind: "rabbet" }));
+    F.push(...boxFaces(0.8, -80, 5, 5.2, -75, 107, RAB, "CB1", { kind: "rabbet" }));
+    F.push(...boxFaces(0.8, 75, 5, 5.2, 80, 107, RAB, "CB1", { kind: "rabbet" }));
+
+    // CB2 Cargo Rear (x: 245..250, y: -80..80, z: 0..107)
+    F.push(...boxFaces(245, -80, 0, 250, 80, 107, CB_COL, "CB2"));
+    F.push(...boxFaces(244.8, -80, 0, 249.2, 80, 5, RAB, "CB2", { kind: "rabbet" }));
+    F.push(...boxFaces(244.8, -80, 5, 249.2, -75, 107, RAB, "CB2", { kind: "rabbet" }));
+    F.push(...boxFaces(244.8, 75, 5, 249.2, 80, 107, RAB, "CB2", { kind: "rabbet" }));
+
+    // CB3 Left Stepped Side (y: 75..80)
+    F.push(...steppedWallFaces(75, 80, CB_COL, "CB3"));
+    F.push(...boxFaces(0.5, 74.8, 0, 249.5, 79.2, 5, RAB, "CB3", { kind: "rabbet" }));
+    F.push(...boxFaces(0.5, 74.8, 107, 100, 79.2, 112, RAB, "CB3", { kind: "rabbet" }));
+
+    // CB4 Right Stepped Side (y: -80..-75)
+    F.push(...steppedWallFaces(-80, -75, CB_COL, "CB4"));
+    F.push(...boxFaces(0.5, -79.2, 0, 249.5, -74.8, 5, RAB, "CB4", { kind: "rabbet" }));
+    F.push(...boxFaces(0.5, -79.2, 107, 100, -74.8, 112, RAB, "CB4", { kind: "rabbet" }));
+
+    // CB5 Floor (x: 0.5..249.5, y: -79.5..79.5, z: 0..5)
+    F.push(...boxFaces(0.5, -79.5, 0, 249.5, 79.5, 5, CB_DARK, "CB5"));
+    // CB6 Head Roof (x: 0.5..100, y: -79.5..79.5, z: 107..112)
+    F.push(...boxFaces(0.5, -79.5, 107, 100, 79.5, 112, CB_DARK, "CB6"));
+    // CB7 Bulkhead (x: 95..100, y: -75..75, z: 5..107)
+    F.push(...boxFaces(95, -75, 5, 100, 75, 107, "#BFA482", "CB7"));
+    // CB10 Flag Anchor Stack (24x24x15 under CB6 at x=69.5..93.5, y=-73..-49, z=92..107)
+    F.push(...boxFaces(69.5, -73, 92, 93.5, -49, 107, "#E6BE8A", "CB10"));
+
+    // CB8 Lid + CB9 Stopper (pivot around x=100.75, z=112)
+    F.push(...boxFaces(101.5, -80, 107, 250, 80, 112, CB_COL, "CB8"));
+    F.push(...boxFaces(109.5, -73.5, 102, 244.5, 73.5, 107, "#FDE68A", "CB9"));
+
+    // Chassis CB11_12 (x: 20..230, y: +-52..+-57, z: -28..0)
+    F.push(...boxFaces(20, 52, -28, 230, 57, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(20, -57, -28, 230, -52, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: -1 })));
+    F.push(...boxFaces(20, 51.8, -28, 230, 56.2, -23, RAB, "CB11_12", { kind: "rabbet" }).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(20, -56.2, -28, 230, -51.8, -23, RAB, "CB11_12", { kind: "rabbet" }).map(f => ({ ...f, sideSign: -1 })));
+    F.push(...boxFaces(20, 51.8, -28, 25, 56.2, 0, RAB, "CB11_12", { kind: "rabbet" }).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(225, 51.8, -28, 230, 56.2, 0, RAB, "CB11_12", { kind: "rabbet" }).map(f => ({ ...f, sideSign: 1 })));
+    // Chassis CB13_14 (front/rear ends + bottom)
+    F.push(...boxFaces(20.5, -56.5, -28, 25, 56.5, 0, CB_DARK, "CB13_14"));
+    F.push(...boxFaces(225, -56.5, -28, 229.5, 56.5, 0, CB_DARK, "CB13_14"));
+    F.push(...boxFaces(20.5, -56.5, -28, 229.5, 56.5, -23, CB_DARK, "CB13_14"));
+
+    // --- PAPER SKINS & PAPER PARTS (single outward-facing plates, backface-culled + layer bias so decals never z-fight!) ---
+    // H1 Head Front + Top skin
+    F.push(...singleFace([[-0.5,-80,0],[-0.5,-80,112],[-0.5,80,112],[-0.5,80,0]], [-1,0,0], HEAD, "H1", 60));
+    F.push(...singleFace([[0,-80,112.5],[100,-80,112.5],[100,80,112.5],[0,80,112.5]], [0,0,1], HEAD, "H1", 60));
+    // LED eyes on front face
+    F.push(...singleFace([[-0.9,-45,36],[-0.9,-34,36],[-0.9,-34,80],[-0.9,-45,80]], [-1,0,0], WHITE, "H1", 110));
+    F.push(...singleFace([[-0.9,34,36],[-0.9,45,36],[-0.9,45,80],[-0.9,34,80]], [-1,0,0], WHITE, "H1", 110));
+
+    // H3 (left +Y) & H4 (right -Y) skins
+    F.push(...singleFace([[0,80.5,0],[100,80.5,0],[100,80.5,112],[0,80.5,112]], [0,1,0], HEAD, "H3_H4", 60).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...singleFace([[100,-80.5,0],[0,-80.5,0],[0,-80.5,112],[100,-80.5,112]], [0,-1,0], HEAD, "H3_H4", 60).map(f => ({ ...f, sideSign: -1 })));
+
+    // C1 (left) & C2 (right) white cargo skins + blue stickers
+    F.push(...singleFace([[100,80.5,0],[250,80.5,0],[250,80.5,107],[100,80.5,107]], [0,1,0], WHITE, "C1_C2", 60).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...singleFace([[250,-80.5,0],[100,-80.5,0],[100,-80.5,107],[250,-80.5,107]], [0,-1,0], WHITE, "C1_C2", 60).map(f => ({ ...f, sideSign: -1 })));
+    F.push(...singleFace([[109,80.9,11],[241,80.9,11],[241,80.9,96],[109,80.9,96]], [0,1,0], BLUE, "C1_C2", 110).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...singleFace([[241,-80.9,11],[109,-80.9,11],[109,-80.9,96],[241,-80.9,96]], [0,-1,0], BLUE, "C1_C2", 110).map(f => ({ ...f, sideSign: -1 })));
+
+    // C4 Rear wall skin + taillight bar
+    F.push(...singleFace([[250.5,-80,0],[250.5,80,0],[250.5,80,107],[250.5,-80,107]], [1,0,0], WHITE, "C4", 60));
+    F.push(...singleFace([[250.9,-57,63],[250.9,57,63],[250.9,57,85],[250.9,-57,85]], [1,0,0], HEAD, "C4", 95));
+    F.push(...singleFace([[251.2,-48,70],[251.2,-18,70],[251.2,-18,78],[251.2,-48,78]], [1,0,0], RED, "C4", 115));
+    F.push(...singleFace([[251.2,18,70],[251.2,48,70],[251.2,48,78],[251.2,18,78]], [1,0,0], RED, "C4", 115));
+
+    // C5 Lid skin + Blue heart graphic block on top
+    F.push(...singleFace([[101.5,-80,112.4],[250,-80,112.4],[250,80,112.4],[101.5,80,112.4]], [0,0,1], WHITE, "C5", 60));
+    F.push(...singleFace([[142,-26,112.8],[198,-26,112.8],[198,26,112.8],[142,26,112.8]], [0,0,1], BLUE, "C5", 110));
+
+    // C6 Double Top Hinge (bridges x=92..112 across z=113.0)
+    F.push(...singleFace([[92,-78,113.0],[100.75,-78,113.0],[100.75,78,113.0],[92,78,113.0]], [0,0,1], HEAD, "C6", 115));
+    F.push(...singleFace([[100.75,-78,113.0],[110,-78,113.0],[110,78,113.0],[100.75,78,113.0]], [0,0,1], WHITE, "C6", 115));
+
+    // U1 Chassis Skin
+    F.push(...singleFace([[20,57.4,-28],[230,57.4,-28],[230,57.4,0],[20,57.4,0]], [0,1,0], HEAD, "U1_SKIN", 40).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...singleFace([[230,-57.4,-28],[20,-57.4,-28],[20,-57.4,0],[230,-57.4,0]], [0,-1,0], HEAD, "U1_SKIN", 40).map(f => ({ ...f, sideSign: -1 })));
+    F.push(...singleFace([[19.6,-57,-28],[19.6,-57,0],[19.6,57,0],[19.6,57,-28]], [-1,0,0], HEAD, "U1_SKIN", 40));
+    F.push(...singleFace([[230.4,-57,-28],[230.4,57,-28],[230.4,57,0],[230.4,-57,0]], [1,0,0], HEAD, "U1_SKIN", 40));
+
+    // 3 Chopstick Axles (Ø5 mm, y = -92.5..92.5) at x = 45, 125, 205, z = -17
+    for (const ax of [45, 125, 205]) {
+      F.push(...cylY(ax, -92.5, 92.5, 2.5, 8, WOOD, "AXLES").map(f => ({
+        ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 17])
+      })));
+    }
+
+    // 6 Wheels (R = 31 mm, 12-sided, centered at x = 45, 125, 205, z = -17, y = +-61..+-85)
+    for (const ax of [45, 125, 205]) {
+      for (const side of [-1, 1]) {
+        const yIn = side * 61.8, yOut = side * 84.2;
+        const yMid1 = side * 66.8, yMid2 = side * 79.2;
+        const yA = Math.min(yIn, yMid1), yB = Math.max(yIn, yMid1);
+        const yC = Math.min(yMid2, yOut), yD = Math.max(yMid2, yOut);
+        const yT1 = Math.min(side * 61, side * 85), yT2 = Math.max(side * 61, side * 85);
+        // Cardboard core discs CB16 (slightly inset so dark paper hubcap covers them cleanly)
+        F.push(...cylY(ax, yA, yB, 29.5, 12, CB_COL, "CB16_W", 15).map(f => ({
+          ...f, partId: "WHEELS", pts: f.pts.map(([x,y,z]) => [x, y, z - 17]), wheelSide: side
+        })));
+        F.push(...cylY(ax, yC, yD, 29.5, 12, CB_COL, "CB16_W", 15).map(f => ({
+          ...f, partId: "WHEELS", pts: f.pts.map(([x,y,z]) => [x, y, z - 17]), wheelSide: side
+        })));
+        // Paper tread + hubcap shell
+        F.push(...cylY(ax, yT1, yT2, 31.0, 12, DARK, "WHEELS", 15).map(f => ({
+          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 17]), wheelSide: side
+        })));
+      }
+    }
+
+    // T3 Sensor Bar (x: 60..82, y: -54..54, z: 112.6..132.6)
+    F.push(...boxFaces(60, -54, 112.6, 82, 54, 132.6, HEAD, "T3"));
+
+    // T1 + T2 LIDAR Turret (8-sided, cx=71, cy=0, z: 132.6..172.6, silver top 7mm)
+    F.push(...cylZ(71, 0, 132.6, 165.1, 17, 8, HEAD, "T1_T2"));
+    F.push(...cylZ(71, 0, 165.1, 172.6, 17.2, 8, SILVER, "T1_T2"));
+
+    // Flag F1-F3 (skewer at x=81.5, y=-61, z=112..252)
+    F.push(...cylZ(81.5, -61, 112, 252, 1.4, 6, DARK, "FLAG"));
+    F.push(...boxFaces(80.5, -61.8, 210, 82.5, -60.2, 254, RED, "FLAG"));
+    F.push(...boxFaces(81.0, -61.5, 212, 124.0, -60.5, 249, RED, "FLAG"));
+
+    return F;
+  }
+
+  const ALL_FACES = buildSceneFaces();
+
+  // -------------------------------------------------------------------------
+  // State & DOM References
+  // -------------------------------------------------------------------------
+  const state = {
+    yaw: -0.65,
+    pitch: 0.38,
+    zoom: 1.0,
+    step: 7,
+    explode: 0.0,
+    lidDeg: 25.0,
+    showCardboard: true,
+    showSkins: true,
+    showRabbet: true,
+    xray: false,
+    selected: null,
+    hovered: null,
+    screenPolys: []
+  };
+
+  const canvas = document.getElementById("scene");
+  const ctx = canvas.getContext("2d");
+  const explodeSlider = document.getElementById("explodeSlider");
+  const lidSlider = document.getElementById("lidSlider");
+  const explodeVal = document.getElementById("explodeVal");
+  const lidVal = document.getElementById("lidVal");
+  const hoverBadge = document.getElementById("hoverBadge");
+  const stepDesc = document.getElementById("stepDesc");
+
+  // -------------------------------------------------------------------------
+  // 3D Transform, Lighting & Painter's Renderer
+  // -------------------------------------------------------------------------
+  function rotY(p, cx, cz, rad) {
+    const dx = p[0] - cx, dz = p[2] - cz;
+    const c = Math.cos(rad), s = Math.sin(rad);
+    return [cx + dx * c - dz * s, p[1], cz + dx * s + dz * c];
+  }
+
+  function transformPt(pt, meta, expFactor, lidRad, sideSign) {
+    let p = [pt[0], pt[1], pt[2]];
+    // Lid rotation around (100.75, z=112): +lidRad swings rear (+X) UP (+Z)
+    if (meta && meta.isLid && lidRad > 0.001) {
+      p = rotY(p, 100.75, 112.0, +lidRad);
+    }
+    if (meta && expFactor > 0) {
+      const [ex, ey, ez] = meta.exp;
+      const s = sideSign || 1;
+      p = [p[0] + ex * expFactor, p[1] + ey * s * expFactor, p[2] + ez * expFactor];
+    }
+    return p;
+  }
+
+  function project(p, w, h) {
+    const x = p[0] - 125.0;
+    const y = p[1];
+    const z = p[2] - 68.0;
+
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+
+    // Right-handed camera at yaw=0 looking from -X toward +X:
+    // +Y goes right on screen (ux), -X goes toward viewer (vx)
+    const vx = -x * cy - y * sy;
+    const ux = -x * sy + y * cy;
+    const vy = vx * cp + z * sp;  // depth toward viewer
+    const uz = -vx * sp + z * cp; // screen vertical
+
+    const fov = 760.0;
+    const camD = 620.0 / state.zoom;
+    const persp = fov / Math.max(120.0, camD - vy);
+    const scale = Math.min(w, h) / 460.0 * persp;
+    return [w * 0.5 + ux * scale, h * 0.56 - uz * scale, camD - vy];
+  }
+
+  function shadeHex(hex, factor) {
+    const r = parseInt(hex.slice(1, 3), 16);
+    const g = parseInt(hex.slice(3, 5), 16);
+    const b = parseInt(hex.slice(5, 7), 16);
+    const clamp = v => Math.max(0, Math.min(255, Math.round(v)));
+    return `rgb(${clamp(r*factor)},${clamp(g*factor)},${clamp(b*factor)})`;
+  }
+
+  function draw() {
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(300, Math.floor(rect.width));
+    const h = Math.max(240, Math.floor(rect.height));
+    if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const cs = getComputedStyle(document.documentElement);
+    const bgCol = cs.getPropertyValue("--content").trim() || "#111827";
+    const mutedCol = cs.getPropertyValue("--muted-foreground").trim() || "#94A3B8";
+    const borderCol = cs.getPropertyValue("--border").trim() || "#334155";
+    ctx.fillStyle = bgCol;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle ground reference grid at z = -48
+    ctx.strokeStyle = borderCol;
+    ctx.globalAlpha = 0.28;
+    ctx.lineWidth = 1;
+    for (let gx = -50; gx <= 300; gx += 50) {
+      const a = project([gx, -150, -48], w, h), b = project([gx, 150, -48], w, h);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    for (let gy = -150; gy <= 150; gy += 50) {
+      const a = project([-50, gy, -48], w, h), b = project([300, gy, -48], w, h);
+      ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;
+
+    const expFactor = state.explode / 100.0;
+    const lidRad = state.lidDeg * Math.PI / 180.0;
+    const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
+    const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+
+    const drawList = [];
+    for (const face of ALL_FACES) {
+      const meta = PARTS_META[face.partId];
+      if (!meta) continue;
+      if (meta.step > state.step) continue;
+      if (face.kind === "rabbet") {
+        if (!state.showRabbet || !state.showCardboard) continue;
+      } else if (meta.kind === "cardboard" && !state.showCardboard) {
+        continue;
+      } else if (meta.kind === "skin" && !state.showSkins) {
+        continue;
+      }
+
+      const tPts = face.pts.map(p => transformPt(p, meta, expFactor, lidRad, face.sideSign || face.wheelSide));
+      const pPts = tPts.map(p => project(p, w, h));
+
+      // Rotate normal for directional light & backface check on single-sided skin decals
+      let n = face.n;
+      if (meta.isLid && lidRad > 0.001) {
+        n = rotY(n, 0, 0, +lidRad);
+      }
+      const vnx = -n[0] * cy - n[1] * sy;
+      const nView = vnx * cp + n[2] * sp;
+      if (face.bias && nView < -0.05 && !state.xray) continue; // only draw front-facing skins/decals
+
+      const bias = face.bias ? face.bias : (face.kind === "rabbet" ? 0.6 : 0);
+      const avgZ = pPts.reduce((acc, q) => acc + q[2], 0) / pPts.length - bias;
+      const light = Math.max(0.55, Math.min(1.18, 0.78 + n[0] * -0.14 + n[1] * 0.16 + n[2] * 0.28));
+
+      drawList.push({ face, meta, pPts, avgZ, light });
+    }
+
+    // Painter's sort: farthest first (larger camD - vy = farther)
+    drawList.sort((a, b) => b.avgZ - a.avgZ);
+
+    state.screenPolys = [];
+    for (const item of drawList) {
+      const { face, meta, pPts, light } = item;
+      const isSel = state.selected === face.partId;
+      const isHov = state.hovered === face.partId;
+      const isNewStep = state.step < 7 && meta.step === state.step;
+
+      ctx.beginPath();
+      ctx.moveTo(pPts[0][0], pPts[0][1]);
+      for (let i = 1; i < pPts.length; i++) ctx.lineTo(pPts[i][0], pPts[i][1]);
+      ctx.closePath();
+
+      let fill = shadeHex(face.col, light);
+      let alpha = state.xray ? 0.42 : 0.98;
+      if (face.kind === "rabbet") alpha = 0.95;
+      if (state.selected && !isSel && !state.xray) alpha = 0.45;
+      if (isSel) alpha = 1.0;
+
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = fill;
+      ctx.fill();
+
+      ctx.globalAlpha = isSel ? 1.0 : (state.xray ? 0.7 : 0.55);
+      ctx.lineWidth = isSel ? 1.8 : (isHov ? 1.3 : (isNewStep ? 1.0 : 0.55));
+      ctx.strokeStyle = isSel ? "#38BDF8" : (isHov ? "#FBBF24" : (isNewStep ? "#0C9CE6" : "rgba(15,23,42,0.35)"));
+      ctx.stroke();
+
+      state.screenPolys.push({ partId: face.partId, pts: pPts });
+    }
+    ctx.globalAlpha = 1.0;
+
+    // Tiny front/rear compass hint
+    ctx.fillStyle = mutedCol;
+    ctx.font = "12px sans-serif";
+    const frontLbl = project([-18, 0, -10], w, h);
+    ctx.fillText("ПЕРЕД", frontLbl[0] - 18, frontLbl[1]);
+    const rearLbl = project([272, 0, -10], w, h);
+    ctx.fillText("ЗАД", rearLbl[0] - 12, rearLbl[1]);
+  }
+
+  // Point-in-polygon hit testing (reverse painter order = frontmost first)
+  function pointInPoly(x, y, pts) {
+    let inside = false;
+    for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      const xi = pts[i][0], yi = pts[i][1];
+      const xj = pts[j][0], yj = pts[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi + 1e-9) + xi)) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  }
+
+  function hitTest(x, y) {
+    for (let i = state.screenPolys.length - 1; i >= 0; i--) {
+      if (pointInPoly(x, y, state.screenPolys[i].pts)) return state.screenPolys[i].partId;
+    }
+    return null;
+  }
+
+  // -------------------------------------------------------------------------
+  // UI Binding & Inspector
+  // -------------------------------------------------------------------------
+  function selectPart(id) {
+    state.selected = id;
+    const clearBtn = document.getElementById("clearSel");
+    if (!id || !PARTS_META[id]) {
+      document.getElementById("partBadge").textContent = "Выберите деталь";
+      document.getElementById("partName").textContent = "Нажмите на деталь на модели или в списке";
+      document.getElementById("partDim").textContent = "—";
+      document.getElementById("partMat").textContent = "—";
+      document.getElementById("partRabbet").textContent = "Оранжевым на модели подсвечены кромки, где нужно снять внутренний слой + гофру на 5 мм.";
+      document.getElementById("partMount").textContent = "Используйте ползунок «Взрыв-схема», чтобы увидеть стыки, и ползунок «Открыть крышку», чтобы проверить работу петли.";
+      clearBtn.classList.add("hidden");
+    } else {
+      const m = PARTS_META[id];
+      document.getElementById("partBadge").textContent = `${m.code} • Шаг ${m.step}`;
+      document.getElementById("partName").textContent = m.name;
+      document.getElementById("partDim").textContent = m.dim;
+      document.getElementById("partMat").textContent = m.mat;
+      document.getElementById("partRabbet").textContent = m.rabbet;
+      document.getElementById("partMount").textContent = m.mount;
+      clearBtn.classList.remove("hidden");
+    }
+    renderPartsList();
+    draw();
+  }
+
+  function setStep(stepNum) {
+    state.step = stepNum;
+    stepDesc.textContent = STEPS_INFO[stepNum];
+    document.querySelectorAll(".step-btn").forEach(btn => {
+      const active = Number(btn.dataset.step) === stepNum;
+      btn.className = active ? "step-btn is-active" : "step-btn";
+    });
+    renderPartsList();
+    draw();
+  }
+
+  function renderPartsList() {
+    const list = document.getElementById("partsList");
+    const entries = Object.entries(PARTS_META).filter(([, m]) => m.step <= state.step);
+    document.getElementById("partCount").textContent = `${entries.length} / ${Object.keys(PARTS_META).length}`;
+    list.innerHTML = entries.map(([id, m]) => {
+      const active = state.selected === id;
+      const badgeCls = m.kind === "cardboard" ? "badge-kind badge-cardboard" : "badge-kind badge-paper";
+      return `<button data-pid="${id}" class="part-row ${active ? "is-active" : ""}">
+        <span class="part-row-title"><strong class="mono">${m.code}</strong> — ${m.name}</span>
+        <span class="${badgeCls}">${m.kind === "cardboard" ? "Картон" : "Бумага"}</span>
+      </button>`;
+    }).join("");
+
+    list.querySelectorAll(".part-row").forEach(el => {
+      el.addEventListener("click", () => selectPart(el.dataset.pid));
+    });
+  }
+
+  // Orbit / Pointer events
+  let dragging = false, moved = false, lastX = 0, lastY = 0;
+  canvas.addEventListener("pointerdown", e => {
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", e => {
+    const rect = canvas.getBoundingClientRect();
+    if (dragging) {
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
+      state.yaw += dx * 0.008;
+      state.pitch = Math.max(-1.25, Math.min(1.45, state.pitch + dy * 0.008));
+      lastX = e.clientX; lastY = e.clientY;
+      draw();
+    } else {
+      const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      if (hit !== state.hovered) {
+        state.hovered = hit;
+        if (hit && PARTS_META[hit]) {
+          hoverBadge.textContent = `${PARTS_META[hit].code} — ${PARTS_META[hit].name}`;
+          hoverBadge.classList.remove("hidden");
+        } else {
+          hoverBadge.classList.add("hidden");
+        }
+        draw();
+      }
+    }
+  });
+  canvas.addEventListener("pointerup", e => {
+    if (!moved) {
+      const rect = canvas.getBoundingClientRect();
+      const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      selectPart(hit);
+    }
+    dragging = false;
+  });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    state.zoom = Math.max(0.55, Math.min(2.3, state.zoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+    draw();
+  }, { passive: false });
+
+  document.getElementById("zoomIn").addEventListener("click", () => { state.zoom = Math.min(2.3, state.zoom * 1.15); draw(); });
+  document.getElementById("zoomOut").addEventListener("click", () => { state.zoom = Math.max(0.55, state.zoom * 0.87); draw(); });
+  document.getElementById("clearSel").addEventListener("click", () => selectPart(null));
+
+  explodeSlider.addEventListener("input", () => {
+    state.explode = Number(explodeSlider.value);
+    explodeVal.textContent = `${state.explode}%`;
+    draw();
+  });
+  lidSlider.addEventListener("input", () => {
+    state.lidDeg = Number(lidSlider.value);
+    lidVal.textContent = `${state.lidDeg}°`;
+    draw();
+  });
+
+  document.getElementById("togCardboard").addEventListener("change", e => { state.showCardboard = e.target.checked; draw(); });
+  document.getElementById("togSkins").addEventListener("change", e => { state.showSkins = e.target.checked; draw(); });
+  document.getElementById("togRabbet").addEventListener("change", e => { state.showRabbet = e.target.checked; draw(); });
+  document.getElementById("togXray").addEventListener("change", e => { state.xray = e.target.checked; draw(); });
+
+  const CAMS = {
+    front:  { yaw: -0.65, pitch: 0.38, zoom: 1.0 },
+    rear:   { yaw: 2.48,  pitch: 0.38, zoom: 1.0 },
+    side:   { yaw: -1.57, pitch: 0.14, zoom: 1.08 },
+    bottom: { yaw: -0.70, pitch: -0.62, zoom: 1.0 },
+    top:    { yaw: -1.57, pitch: 1.38, zoom: 0.96 }
+  };
+  document.querySelectorAll(".cam-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      Object.assign(state, CAMS[btn.dataset.cam]);
+      draw();
+    });
+  });
+  document.querySelectorAll(".step-btn").forEach(btn => {
+    btn.addEventListener("click", () => setStep(Number(btn.dataset.step)));
+  });
+
+  window.addEventListener("resize", draw);
+  window.addEventListener("themechange", draw);
+
+
+  // Theme switcher (Light / Dark)
+  const themeBtn = document.getElementById("themeToggle");
+  function getEffectiveTheme() {
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function updateThemeUI() {
+    const t = getEffectiveTheme();
+    if (themeBtn) {
+      themeBtn.textContent = t === "dark" ? "Тема: Тёмная" : "Тема: Светлая";
+      themeBtn.setAttribute("aria-pressed", String(t === "dark"));
+    }
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("rover_theme", next); } catch (_) {}
+      updateThemeUI();
+      draw();
+    });
+  }
+  if (window.matchMedia) {
+    const mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) {
+      mq.addEventListener("change", () => {
+        if (!document.documentElement.getAttribute("data-theme")) {
+          updateThemeUI();
+          draw();
+        }
+      });
+    }
+  }
+  updateThemeUI();
+
+  // Init
+  setStep(7);
+  selectPart(null);
+  lidVal.textContent = `${state.lidDeg}°`;
+})();
+</script>
+</body>
+</html>
