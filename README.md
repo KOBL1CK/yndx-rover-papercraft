@@ -5,8 +5,8 @@
 - **Готовые PDF-выкройки в масштабе 1:1 для формата A4**:
   - `downloads/yandex_rover_lavka_A116_cardboard_5mm_full_A4.pdf` — **Картонная версия 5 мм (Rabbet-cut + открывающийся отсек), полный комплект с обложкой и инструкцией (11 стр.)**
   - `downloads/yandex_rover_lavka_A116_cardboard_5mm_templates_only_A4.pdf` — **Картонная версия 5 мм, только листы с выкройками (8 стр.)**
-  - `downloads/yandex_rover_lavka_A116_full_A4.pdf` — **Бумажная версия (300 г/м²), полный комплект (12 стр.)**
-  - `downloads/yandex_rover_lavka_A116_templates_only_A4.pdf` — **Бумажная версия, только выкройки (10 стр.)**
+  - `downloads/yandex_rover_lavka_A116_full_A4.pdf` — **Бумажная версия (300 г/м²), полный комплект (13 стр.)**
+  - `downloads/yandex_rover_lavka_A116_templates_only_A4.pdf` — **Бумажная версия, только выкройки (11 стр.)**
 
 ## Материалы и параметры печати
 - Масштаб печати: **100% / Фактический размер (Actual Size)**, без «По размеру страницы», бумага **A4 (210 × 297 мм)**.
