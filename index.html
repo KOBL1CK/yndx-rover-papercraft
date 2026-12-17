@@ -899,7 +899,7 @@
           <div class="dl-top">
             <div class="dl-badges">
               <span class="dl-tag rec">Рекомендуется</span>
-              <span class="dl-tag spec">11 стр. A4 • 459 КБ</span>
+              <span class="dl-tag spec">11 стр. A4 • 461 КБ</span>
             </div>
             <h3 class="dl-title">Картон 5 мм + обклейка — Полный комплект</h3>
             <p class="dl-desc">Обложка, инструкция по выборке rabbet 5 мм, схема петли C6 и все выкройки под открывающийся отсек.</p>
@@ -1035,14 +1035,14 @@
       exp: [0, 0, 38], isLid: true
     },
     CB11_12: {
-      code: "CB11–12", name: "Боковые стенки шасси (лев./прав.)", dim: "210 × 45 × 5 мм (×2)",
+      code: "CB11–12", name: "Боковые стенки шасси (лев./прав.)", dim: "210 × 48 × 5 мм (×2)",
       mat: "Картон 5 мм (шаблоны Лист 6)", step: 5, kind: "cardboard",
       rabbet: "Выборка 5 мм с 3 сторон: перед, зад, низ.",
       mount: "Просверлить по 3 отверстия Ø6.0 мм (на 25, 105, 185 мм и 11 мм от низа), укрепить отверстия клеем ПВА.",
       exp: [0, 0, -56]
     },
     CB13_14: {
-      code: "CB13–14", name: "Торцы и дно шасси", dim: "113×45 (×2) и 209×113",
+      code: "CB13–14", name: "Торцы и дно шасси", dim: "113×48 (×2) и 209×113",
       mat: "Картон 5 мм", step: 5, kind: "cardboard",
       rabbet: "У CB13 выборка 5 мм ТОЛЬКО по низу; у CB14 выборки нет.",
       mount: "Собираются в жёсткий короб с CB11–CB12 и клеятся по центру под дном CB5 (отступ 20 мм от переда).",
@@ -1091,17 +1091,17 @@
       exp: [0, 0, 74]
     },
     U1_SKIN: {
-      code: "U1_L/R/F/B", name: "Чёрная обклейка рамы шасси", dim: "210×45 (×2) и 114×45 (×2)",
+      code: "U1_L/R/F/B", name: "Чёрная обклейка рамы шасси", dim: "210×48 (×2) и 114×48 (×2)",
       mat: "Бумага • Лист 6", step: 5, kind: "skin",
       rabbet: "—",
       mount: "Работает и как шаблон для сверления отверстий Ø6 мм на CB11/12, и как чистовая чёрная обклейка шасси.",
       exp: [0, 0, -64]
     },
     AXLES: {
-      code: "Оси + B1–24", name: "3 палочки Ø5 мм и 24 шайбы", dim: "Длина ~185 мм, Ø5 мм",
-      mat: "Палочки для суши + Лист 6", step: 5, kind: "skin",
+      code: "Оси + CB15 + B1–24", name: "3 палочки Ø5 мм, 6 проставок CB15 и 24 шайбы", dim: "Палочки ~190 мм, CB15 16×16×5",
+      mat: "Палочки + картон CB15 + Лист 6", step: 5, kind: "skin",
       rabbet: "—",
-      mount: "Оси проходят через шасси (отверстия Ø6 мм). На оси с каждой стороны: 2 шайбы-проставки → колесо → внешняя шайба-стопор.",
+      mount: "Оси проходят через шасси (отв. Ø6 мм). С каждой стороны: 1 картонная проставка CB15 (5 мм) между шасси и колесом → колесо → бумажные шайбы-стопоры B1–B24.",
       exp: [0, 0, -64]
     },
     WHEELS: {
@@ -1139,7 +1139,7 @@
     2: "Шаг 2. Соберите силовой короб: вклейте единое дно CB5, перегородку CB7, крышу головы CB6 и стопку фиксатора флага CB10 (3×24×24 мм) снизу под отверстием Ø2.5 мм.",
     3: "Шаг 3. Обклейте картон бумажными скинами (H1, H3, H4 с вылетом +3 мм; белые C1, C2, C4 с подгибкой 5+10 мм через верхний торец внутрь отсека).",
     4: "Шаг 4. Обклейте крышку CB8 скином C5, приклейте снизу вкладыш CB9 (отступ 8 мм от петли!), уложите с зазором 1.5 мм и приклейте СВЕРХУ двойную петлю C6_IN + C6_OUT.",
-    5: "Шаг 5. Склейте шасси CB11–14, просверлите Ø6 мм (укрепите ПВА), соберите 6 колёс на втулках 14 мм и наденьте на 3 палочки Ø5 мм (~185 мм) с шайбами B1–B24.",
+    5: "Шаг 5. Склейте шасси CB11–14, просверлите Ø6 мм (укрепите ПВА), соберите 6 колёс на втулках 14 мм и наденьте на 3 палочки Ø5 мм (~190 мм) с проставками CB15 (5 мм) и шайбами B1–B24.",
     6: "Шаг 6. Склейте чисто бумажные блок камер T3 и лидар T1+T2, установите на голову H1. Оберните шпажку Ø2 мм лентой F2, наклейте флаг F1 и вставьте в CB6/CB10.",
     7: "Полная собранная модель. Двигайте ползунки «Взрыв-схема» и «Открыть крышку», чтобы проверить стыковку всех узлов."
   };
@@ -1311,19 +1311,19 @@
     F.push(...boxFaces(101.5, -80, 107, 250, 80, 112, CB_COL, "CB8"));
     F.push(...boxFaces(109.5, -73.5, 102, 244.5, 73.5, 107, "#FDE68A", "CB9"));
 
-    // Chassis CB11_12 (x: 20..230, y: +-52..+-57, z: -45..0)
-    F.push(...boxFaces(20, 52, -45, 230, 57, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: 1 })));
-    F.push(...boxFaces(20, -57, -45, 230, -52, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: -1 })));
-    F.push(...boxFaces(20, 51.8, -45, 230, 56.2, -40, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
-    F.push(...boxFaces(20, -56.2, -45, 230, -51.8, -40, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
-    F.push(...boxFaces(20, 51.8, -45, 25, 56.2, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
-    F.push(...boxFaces(225, 51.8, -45, 230, 56.2, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
-    F.push(...boxFaces(20, -56.2, -45, 25, -51.8, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
-    F.push(...boxFaces(225, -56.2, -45, 230, -51.8, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
+    // Chassis CB11_12 (x: 20..230, y: +-52..+-57, z: -48..0)
+    F.push(...boxFaces(20, 52, -48, 230, 57, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(20, -57, -48, 230, -52, 0, CB_COL, "CB11_12").map(f => ({ ...f, sideSign: -1 })));
+    F.push(...boxFaces(20, 51.8, -48, 230, 56.2, -43, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(20, -56.2, -48, 230, -51.8, -43, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
+    F.push(...boxFaces(20, 51.8, -48, 25, 56.2, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(225, 51.8, -48, 230, 56.2, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: 1 })));
+    F.push(...boxFaces(20, -56.2, -48, 25, -51.8, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
+    F.push(...boxFaces(225, -56.2, -48, 230, -51.8, 0, RAB, "CB11_12", { kind: "rabbet", layer: 1 }).map(f => ({ ...f, sideSign: -1 })));
     // Chassis CB13_14 (front/rear ends + bottom)
-    F.push(...boxFaces(20.5, -56.5, -45, 25, 56.5, 0, CB_DARK, "CB13_14"));
-    F.push(...boxFaces(225, -56.5, -45, 229.5, 56.5, 0, CB_DARK, "CB13_14"));
-    F.push(...boxFaces(20.5, -56.5, -45, 229.5, 56.5, -40, CB_DARK, "CB13_14"));
+    F.push(...boxFaces(20.5, -56.5, -48, 25, 56.5, 0, CB_DARK, "CB13_14"));
+    F.push(...boxFaces(225, -56.5, -48, 229.5, 56.5, 0, CB_DARK, "CB13_14"));
+    F.push(...boxFaces(20.5, -56.5, -48, 229.5, 56.5, -43, CB_DARK, "CB13_14"));
 
     // --- PAPER SKINS & PAPER PARTS (real 0.4-0.9mm surface offsets, Z-buffered!) ---
     // H1 Head Front + Top skin
@@ -1357,37 +1357,44 @@
     F.push(...boxFaces(92, -78, 112.6, 100.75, 78, 113.2, HEAD, "C6", { layer: 3 }));
     F.push(...boxFaces(100.75, -78, 112.6, 110, 78, 113.2, WHITE, "C6", { layer: 3 }));
 
-    // U1 Chassis Skin (45 mm tall: z = -45..0)
-    F.push(...singleFace([[20,57.4,-45],[230,57.4,-45],[230,57.4,0],[20,57.4,0]], [0,1,0], HEAD, "U1_SKIN", 2, { sideSign: 1 }));
-    F.push(...singleFace([[230,-57.4,-45],[20,-57.4,-45],[20,-57.4,0],[230,-57.4,0]], [0,-1,0], HEAD, "U1_SKIN", 2, { sideSign: -1 }));
-    F.push(...singleFace([[19.6,-57,-45],[19.6,-57,0],[19.6,57,0],[19.6,57,-45]], [-1,0,0], HEAD, "U1_SKIN", 2));
-    F.push(...singleFace([[230.4,-57,-45],[230.4,57,-45],[230.4,57,0],[230.4,-57,0]], [1,0,0], HEAD, "U1_SKIN", 2));
+    // U1 Chassis Skin (48 mm tall: z = -48..0)
+    F.push(...singleFace([[20,57.4,-48],[230,57.4,-48],[230,57.4,0],[20,57.4,0]], [0,1,0], HEAD, "U1_SKIN", 2, { sideSign: 1 }));
+    F.push(...singleFace([[230,-57.4,-48],[20,-57.4,-48],[20,-57.4,0],[230,-57.4,0]], [0,-1,0], HEAD, "U1_SKIN", 2, { sideSign: -1 }));
+    F.push(...singleFace([[19.6,-57,-48],[19.6,-57,0],[19.6,57,0],[19.6,57,-48]], [-1,0,0], HEAD, "U1_SKIN", 2));
+    F.push(...singleFace([[230.4,-57,-48],[230.4,57,-48],[230.4,57,0],[230.4,-57,0]], [1,0,0], HEAD, "U1_SKIN", 2));
 
-    // 3 Chopstick Axles (Ø5 mm, y = -92.5..92.5) at x = 45, 125, 205, z = -34
+    // 3 Chopstick Axles (Ø5 mm, y = -94..94) + 6 CB15 5 mm cardboard spacers at x = 45, 125, 205, z = -37
     for (const ax of [45, 125, 205]) {
-      F.push(...cylY(ax, -92.5, 92.5, 2.5, 8, WOOD, "AXLES").map(f => ({
-        ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 34])
+      F.push(...cylY(ax, -94.0, 94.0, 2.5, 8, WOOD, "AXLES").map(f => ({
+        ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 37])
       })));
+      for (const side of [-1, 1]) {
+        const yS0 = Math.min(side * 57.0, side * 62.0);
+        const yS1 = Math.max(side * 57.0, side * 62.0);
+        F.push(...cylY(ax, yS0, yS1, 8.0, 8, CB_COL, "AXLES", 22.5, { partKind: "cardboard" }).map(f => ({
+          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 37]), wheelSide: side
+        })));
+      }
     }
 
-    // 6 Wheels (R = 31 mm, 12-sided, centered at x = 45, 125, 205, z = -34, y = +-61..+-85 -> top z = -3, 3 mm clear below body!)
+    // 6 Wheels (R = 31 mm, 12-sided, centered at x = 45, 125, 205, z = -37, y = +-62..+-86 -> top z = -6, 6 mm clear below body!)
     for (const ax of [45, 125, 205]) {
       for (const side of [-1, 1]) {
-        const yIn = side * 61.8, yOut = side * 84.2;
-        const yMid1 = side * 66.8, yMid2 = side * 79.2;
+        const yIn = side * 62.8, yOut = side * 85.2;
+        const yMid1 = side * 67.8, yMid2 = side * 80.2;
         const yA = Math.min(yIn, yMid1), yB = Math.max(yIn, yMid1);
         const yC = Math.min(yMid2, yOut), yD = Math.max(yMid2, yOut);
-        const yT1 = Math.min(side * 61, side * 85), yT2 = Math.max(side * 61, side * 85);
+        const yT1 = Math.min(side * 62, side * 86), yT2 = Math.max(side * 62, side * 86);
         // Cardboard core discs CB16 (partKind: "cardboard" inside outer paper shell)
         F.push(...cylY(ax, yA, yB, 29.5, 12, CB_COL, "WHEELS", 15, { partKind: "cardboard" }).map(f => ({
-          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 34]), wheelSide: side
+          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 37]), wheelSide: side
         })));
         F.push(...cylY(ax, yC, yD, 29.5, 12, CB_COL, "WHEELS", 15, { partKind: "cardboard" }).map(f => ({
-          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 34]), wheelSide: side
+          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 37]), wheelSide: side
         })));
         // Paper tread + hubcap shell (partKind: "skin")
         F.push(...cylY(ax, yT1, yT2, 31.0, 12, DARK, "WHEELS", 15, { partKind: "skin", layer: 2 }).map(f => ({
-          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 34]), wheelSide: side
+          ...f, pts: f.pts.map(([x,y,z]) => [x, y, z - 37]), wheelSide: side
         })));
       }
     }
@@ -1523,9 +1530,9 @@
     const zA = (far + near) / (far - near);
     const zB = -(2.0 * far * near) / (far - near);
 
-    const wx = cy * cp, wy = sy * cp, wz = -sp, ww = camD - 125.0 * cy * cp + 58.0 * sp;
+    const wx = cy * cp, wy = sy * cp, wz = -sp, ww = camD - 125.0 * cy * cp + 56.0 * sp;
     const r0x = ax * (-sy), r0y = ax * cy, r0z = 0, r0w = ax * (125.0 * sy);
-    const uzx = cy * sp, uzy = sy * sp, uzz = cp, uzw = -125.0 * cy * sp - 58.0 * cp;
+    const uzx = cy * sp, uzy = sy * sp, uzz = cp, uzw = -125.0 * cy * sp - 56.0 * cp;
     const r1x = ay * uzx - 0.12 * wx;
     const r1y = ay * uzy - 0.12 * wy;
     const r1z = ay * uzz - 0.12 * wz;
@@ -1562,7 +1569,7 @@
   function project(p, w, h) {
     const x = p[0] - 125.0;
     const y = p[1];
-    const z = p[2] - 58.0;
+    const z = p[2] - 56.0;
     const cy = Math.cos(state.yaw), sy = Math.sin(state.yaw);
     const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
     const vx = -x * cy - y * sy;
@@ -1665,14 +1672,14 @@
     gl.frontFace(gl.CW);
     gl.uniformMatrix4fv(glLoc.uMat, false, buildViewProjMatrix(w, h));
 
-    // Ground grid at z = -65 (depth-tested)
+    // Ground grid at z = -68 (depth-tested)
     const gridLines = makeBatch();
     for (let gx = -50; gx <= 300; gx += 50) {
-      gridLines.pos.push(gx, -150, -65, gx, 150, -65);
+      gridLines.pos.push(gx, -150, -68, gx, 150, -68);
       gridLines.col.push(gridRgb[0], gridRgb[1], gridRgb[2], gridRgb[0], gridRgb[1], gridRgb[2]);
     }
     for (let gy = -150; gy <= 150; gy += 50) {
-      gridLines.pos.push(-50, gy, -65, 300, gy, -65);
+      gridLines.pos.push(-50, gy, -68, 300, gy, -68);
       gridLines.col.push(gridRgb[0], gridRgb[1], gridRgb[2], gridRgb[0], gridRgb[1], gridRgb[2]);
     }
     gl.disable(gl.BLEND);
@@ -1822,8 +1829,8 @@
     }
 
     // Position DOM compass hints (hide cleanly when clipped near edge)
-    const fPt = project([-22, 0, -48], w, h);
-    const rPt = project([272, 0, -48], w, h);
+    const fPt = project([-22, 0, -51], w, h);
+    const rPt = project([272, 0, -51], w, h);
     if (lblFront) {
       const okF = fPt[0] > 28 && fPt[0] < w - 28 && fPt[1] > 14 && fPt[1] < h - 14;
       lblFront.style.display = okF ? "block" : "none";
